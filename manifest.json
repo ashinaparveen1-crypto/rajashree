@@ -1,0 +1,21 @@
+{
+  "name": "Pensionwise — Life Certificate Assistant",
+  "short_name": "Pensionwise",
+  "description": "Senior citizen Life Certificate reminder, document checklist, submission status, and pension office directory with 1-week advance alerts.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "categories": ["government", "utilities"],
+  "background_color": "#0f2c4c",
+  "theme_color": "#0f2c4c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

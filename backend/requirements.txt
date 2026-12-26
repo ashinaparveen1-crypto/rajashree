@@ -1,0 +1,9 @@
+# Pensionwise Python Backend
+# Uses Python 3.8+ standard library ONLY (no external pip install required!).
+# Modules used: http.server, sqlite3, hashlib (PBKDF2-HMAC-SHA256), hmac, secrets, threading, json.
+#
+# To run:
+#   python backend/server.py
+#
+# Then open:
+#   http://127.0.0.1:8000

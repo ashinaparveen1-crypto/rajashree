@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2c4c" />
+  <title>Pensionwise — Senior Citizen Life Certificate Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ================= AUTH SCREEN ================= -->
+  <section id="auth-screen" class="auth-wrapper">
+    <div class="auth-hero">
+      <div class="brand-row">
+        <img src="./icon.svg" alt="Pensionwise logo" class="brand-icon" />
+        <div>
+          <div class="brand-name">Pensionwise</div>
+          <div class="brand-tag">Senior Citizen Support &bull; Life Certificate Care</div>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge">&#128274; Protected by Entry Name &amp; Salted Password Security</div>
+        <h1 class="hero-title">Never Miss Your Annual Life Certificate Again.</h1>
+        <p class="hero-sub">
+          Stay worry-free about pension payments with automatic <strong>1-week advance notifications</strong>,
+          a clear document checklist, live submission tracking, and pension office details.
+        </p>
+        <ul class="hero-features">
+          <li>
+            <span class="hero-check">&#10003;</span>
+            <div><strong>1-Week Advance Alerts:</strong> Automatic warnings 7 days before your due date, with sound and voice read-aloud.</div>
+          </li>
+          <li>
+            <span class="hero-check">&#10003;</span>
+            <div><strong>Document Checklist:</strong> Track Aadhaar, PPO, Bank Passbook, PAN, Jeevan Pramaan &amp; custom documents.</div>
+          </li>
+          <li>
+            <span class="hero-check">&#10003;</span>
+            <div><strong>Submission Status &amp; Offices:</strong> Follow your certificate status and call or navigate to nearby pension offices.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-footer">
+        <span>&#9878; Python + Java Powered</span>
+        <span>&#128272; PBKDF2-SHA256 Encryption</span>
+        <span>&#128241; Website &amp; Android APK</span>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-top-bar">
+          <span class="mode-pill" id="auth-mode-pill">
+            <span class="dot"></span>
+            <span id="auth-mode-text">Checking Engine…</span>
+          </span>
+          <div class="a11y-mini" aria-label="Text size and contrast controls">
+            <button type="button" class="chip-btn" onclick="setFontScale('normal')" title="Normal text">A</button>
+            <button type="button" class="chip-btn" onclick="setFontScale('large')" title="Large text">A+</button>
+            <button type="button" class="chip-btn" onclick="setFontScale('xlarge')" title="Extra large text">A++</button>
+            <button type="button" class="chip-btn" onclick="toggleContrast()" title="High contrast mode">&#9681;</button>
+            <button type="button" id="install-app-btn" class="chip-btn install-btn hidden" onclick="installApp()" title="Install Pensionwise app">&#8681; Install App</button>
+          </div>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+          <button type="button" class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Create Account</button>
+        </div>
+
+        <div id="auth-message" class="alert-box hidden" role="alert"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-entry-name">Entry Name</label>
+            <input id="login-entry-name" class="input" type="text" autocomplete="username" placeholder="e.g. senior_demo" required />
+            <span class="form-hint">Your unique Entry Name used to open your secure pension vault.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Security Password</label>
+            <div class="pw-wrap">
+              <input id="login-password" class="input" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+              <button type="button" class="pw-toggle" onclick="togglePw('login-password', this)">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="login-btn">
+            &#128275; Sign In to Pensionwise
+          </button>
+
+          <div class="demo-box">
+            <strong>Try the Sample Senior Account (Due in 6 Days!):</strong>
+            <div class="demo-box-row">
+              <span>Entry Name: <code>senior_demo</code> &bull; Password: <code>Pension@2026</code></span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="fillDemoLogin()">Fill Demo</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="hidden" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-entry-name">Entry Name *</label>
+              <input id="reg-entry-name" class="input" type="text" placeholder="e.g. ramesh_1958" required />
+              <span class="form-hint">3-40 chars (a-z, 0-9, . _ -)</span>
+            </div>
+            <div class="form-group">
+              <label for="reg-full-name">Full Name *</label>
+              <input id="reg-full-name" class="input" type="text" placeholder="Your full name" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Create Security Password *</label>
+            <div class="pw-wrap">
+              <input id="reg-password" class="input" type="password" placeholder="At least 6 characters" oninput="updateStrengthMeter('reg-password','reg-strength-fill','reg-strength-text')" required />
+              <button type="button" class="pw-toggle" onclick="togglePw('reg-password', this)">Show</button>
+            </div>
+            <div class="strength-bar"><div class="strength-fill" id="reg-strength-fill"></div></div>
+            <span class="form-hint" id="reg-strength-text">Password strength: enter at least 6 characters</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-ppo">PPO Number (Optional)</label>
+              <input id="reg-ppo" class="input" type="text" placeholder="e.g. PPO-2026-10234" />
+            </div>
+            <div class="form-group">
+              <label for="reg-due-date">Life Certificate Due Date *</label>
+              <input id="reg-due-date" class="input" type="date" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-pension-type">Pension Type</label>
+              <select id="reg-pension-type" class="input">
+                <option value="Central Civil Pension">Central Civil Pension</option>
+                <option value="State Government Pension">State Government Pension</option>
+                <option value="Defence / Ex-Servicemen">Defence / Ex-Servicemen</option>
+                <option value="EPFO / EPS-95">EPFO / EPS-95</option>
+                <option value="Bank / PSU Pension">Bank / PSU Pension</option>
+                <option value="Family Pension">Family Pension</option>
+                <option value="Old Age Social Security">Old Age Social Security</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reg-phone">Phone (Optional)</label>
+              <input id="reg-phone" class="input" type="tel" placeholder="+91 98765-43210" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="register-btn">
+            &#128737; Create Secured Account
+          </button>
+        </form>
+
+        <div class="security-note">
+          <span>&#128274;</span>
+          <span>Passwords are salted &amp; hashed using PBKDF2-SHA256. Lockout protection stops repeated wrong attempts.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN APP SHELL ================= -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand-row">
+        <img src="./icon.svg" alt="Pensionwise logo" class="brand-icon" />
+        <div>
+          <div class="brand-name">Pensionwise</div>
+          <div class="brand-tag">Senior Care Portal</div>
+        </div>
+      </div>
+
+      <ul class="nav-list">
+        <li><button type="button" class="nav-item active" data-view="overview" onclick="navigate('overview')"><span class="nav-icon">&#127968;</span>Overview</button></li>
+        <li><button type="button" class="nav-item" data-view="documents" onclick="navigate('documents')"><span class="nav-icon">&#128203;</span>Documents</button></li>
+        <li><button type="button" class="nav-item" data-view="status" onclick="navigate('status')"><span class="nav-icon">&#128197;</span>Submission Status</button></li>
+        <li><button type="button" class="nav-item" data-view="notifications" onclick="navigate('notifications')"><span class="nav-icon">&#128276;</span>Reminders<span id="sidebar-notif-badge" class="nav-badge hidden">0</span></button></li>
+        <li><button type="button" class="nav-item" data-view="offices" onclick="navigate('offices')"><span class="nav-icon">&#127970;</span>Pension Offices</button></li>
+        <li><button type="button" class="nav-item" data-view="security" onclick="navigate('security')"><span class="nav-icon">&#128274;</span>Security &amp; Profile</button></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-chip-name" id="sidebar-user-name">Senior Citizen</div>
+          <div class="user-chip-sub" id="sidebar-entry-name">Entry: -</div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="logout()">&#128682; Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title-wrap">
+          <h1 id="page-title">Overview</h1>
+          <p id="page-subtitle">Your annual Life Certificate dashboard</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="mode-pill" id="app-mode-pill">
+            <span class="dot"></span>
+            <span id="app-mode-text">Ready</span>
+          </span>
+          <div class="a11y-mini">
+            <button type="button" class="chip-btn" onclick="setFontScale('normal')" title="Normal text">A</button>
+            <button type="button" class="chip-btn" onclick="setFontScale('large')" title="Large text">A+</button>
+            <button type="button" class="chip-btn" onclick="setFontScale('xlarge')" title="Extra large text">A++</button>
+            <button type="button" class="chip-btn" onclick="toggleContrast()" title="High contrast">&#9681;</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm no-print" onclick="readReminderAloud()">&#128266; Read Aloud</button>
+          <button type="button" id="install-app-btn-top" class="btn btn-outline btn-sm no-print install-btn hidden" onclick="installApp()">&#8681; Install App</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Dynamic 1-Week Alert Banner -->
+        <div id="global-reminder-banner" class="reminder-banner hidden" role="alert">
+          <div class="banner-text">
+            <strong id="banner-title">1-Week Reminder</strong>
+            <span id="banner-message"></span>
+          </div>
+          <div class="banner-actions">
+            <button type="button" class="btn btn-warning btn-sm" onclick="navigate('status')">Update Status</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="readReminderAloud()">&#128266; Speak</button>
+          </div>
+        </div>
+
+        <!-- VIEW 1: OVERVIEW -->
+        <section id="view-overview" class="view-section">
+          <div class="grid-overview" style="margin-bottom:1.25rem;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Annual Life Certificate Countdown</div>
+                  <div class="card-sub">Reminder triggers automatically <strong id="ov-lead-days">7</strong> days (1 week) before due date</div>
+                </div>
+                <span id="ov-status-pill" class="pill pill-pending">Pending</span>
+              </div>
+
+              <div class="countdown-layout">
+                <div class="ring-wrap">
+                  <svg class="ring-svg" viewBox="0 0 146 146">
+                    <circle class="ring-track" cx="73" cy="73" r="60"></circle>
+                    <circle class="ring-fill" id="countdown-ring" cx="73" cy="73" r="60" stroke-dasharray="377" stroke-dashoffset="0"></circle>
+                  </svg>
+                  <div class="ring-label">
+                    <div class="ring-number" id="ov-days-num">--</div>
+                    <div class="ring-caption" id="ov-days-cap">Days Left</div>
+                  </div>
+                </div>
+                <div class="countdown-info">
+                  <div class="card-sub">Submission Due Date</div>
+                  <div class="due-date-big" id="ov-due-date">--</div>
+                  <div id="ov-due-note" class="card-sub">Loading status…</div>
+                  <div class="quick-actions">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="quickMarkSubmitted()">&#10004; Mark Submitted</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="navigate('documents')">&#128203; Checklist</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="triggerTestReminder()">&#128276; Test 1-Week Alert</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Document Readiness</div>
+                  <div class="card-sub">Prepare required documents before visiting the office</div>
+                </div>
+                <strong id="ov-doc-percent" style="font-size:1.35rem;color:var(--teal);">0%</strong>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" id="ov-doc-bar" style="width:0%"></div></div>
+              <p class="card-sub" id="ov-doc-summary" style="margin-bottom:1rem;">0 of 0 documents ready</p>
+
+              <div class="grid-2" style="gap:0.75rem;">
+                <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:0.85rem;">
+                  <div class="stat-value" id="ov-req-ready">0/0</div>
+                  <div class="stat-label">Required Ready</div>
+                </div>
+                <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:0.85rem;">
+                  <div class="stat-value" id="ov-unread-count">0</div>
+                  <div class="stat-label">Unread Alerts</div>
+                </div>
+              </div>
+              <div class="quick-actions">
+                <button type="button" class="btn btn-navy btn-sm" onclick="navigate('documents')">Open Full Checklist</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">&#128424; Print</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Your Preferred Pension Office</div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="navigate('offices')">View All Offices</button>
+              </div>
+              <div id="ov-office-card" class="office-meta"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Latest Notifications</div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="navigate('notifications')">See All</button>
+              </div>
+              <div id="ov-recent-notifs" class="notif-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: DOCUMENTS CHECKLIST -->
+        <section id="view-documents" class="view-section hidden">
+          <div class="card" style="margin-bottom:1.25rem;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Life Certificate Document Checklist</div>
+                <div class="card-sub">Tick each document once it is ready in your folder.</div>
+              </div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;" class="no-print">
+                <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">&#128424; Print Checklist</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetDocuments()">&#8634; Reset Yearly</button>
+              </div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="doc-page-bar" style="width:0%"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+              <strong id="doc-page-summary">0 of 0 documents ready (0%)</strong>
+              <div class="filter-row" style="margin-bottom:0;">
+                <button type="button" class="chip-btn active" data-doc-filter="all" onclick="setDocFilter('all', this)">All</button>
+                <button type="button" class="chip-btn" data-doc-filter="pending" onclick="setDocFilter('pending', this)">Remaining</button>
+                <button type="button" class="chip-btn" data-doc-filter="checked" onclick="setDocFilter('checked', this)">Ready</button>
+              </div>
+            </div>
+            <div id="doc-list-container" class="doc-list"></div>
+          </div>
+
+          <div class="card no-print">
+            <div class="card-header">
+              <div class="card-title">Add Custom Document</div>
+              <div class="card-sub">Need a special bank letter, medical certificate, or family ID? Add it here.</div>
+            </div>
+            <form id="add-doc-form" class="form-row" style="align-items:end;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="new-doc-title">Document Name</label>
+                <input id="new-doc-title" class="input" type="text" placeholder="e.g. Authorization Letter" required />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="new-doc-desc">Short Note</label>
+                <input id="new-doc-desc" class="input" type="text" placeholder="Why you need this document" />
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary btn-block">+ Add to Checklist</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- VIEW 3: SUBMISSION STATUS -->
+        <section id="view-status" class="view-section hidden">
+          <div class="card" style="margin-bottom:1.25rem;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Submission Lifecycle &amp; Status Tracker</div>
+                <div class="card-sub">Update your due date, status, and Jeevan Pramaan / acknowledgement number.</div>
+              </div>
+              <span id="st-status-pill" class="pill pill-pending">Pending</span>
+            </div>
+
+            <div class="stepper" id="status-stepper">
+              <div class="step-box" data-step="1"><div class="step-num">1</div><div class="step-title">Pending / Not Started</div></div>
+              <div class="step-box" data-step="2"><div class="step-num">2</div><div class="step-title">Documents In Progress</div></div>
+              <div class="step-box" data-step="3"><div class="step-num">3</div><div class="step-title">Submitted</div></div>
+              <div class="step-box" data-step="4"><div class="step-num">4</div><div class="step-title">Verified &amp; Safe</div></div>
+            </div>
+
+            <form id="cert-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="st-due-date">Annual Due Date</label>
+                  <input id="st-due-date" class="input" type="date" required />
+                  <div style="display:flex;gap:0.4rem;margin-top:0.45rem;flex-wrap:wrap;">
+                    <button type="button" class="chip-btn" onclick="setQuickDueDate(6)">6 days (Test 1-Week Alert)</button>
+                    <button type="button" class="chip-btn" onclick="setQuickDueDate(7)">Exact 7 Days</button>
+                    <button type="button" class="chip-btn" onclick="setNov30DueDate()">Nov 30 Standard</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="st-status">Current Submission Status</label>
+                  <select id="st-status" class="input">
+                    <option value="pending">Pending (Not Submitted Yet)</option>
+                    <option value="in_progress">In Progress (Preparing Documents)</option>
+                    <option value="submitted">Submitted (Awaiting Verification)</option>
+                    <option value="verified">Verified (Accepted — Pension Safe)</option>
+                    <option value="overdue">Overdue (Action Required)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="st-submitted-date">Submission Date</label>
+                  <input id="st-submitted-date" class="input" type="date" />
+                </div>
+                <div class="form-group">
+                  <label for="st-ref">Pramaan ID / Acknowledgement Ref.</label>
+                  <input id="st-ref" class="input" type="text" placeholder="e.g. DLC-2026-998124" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="st-notes">Personal Notes</label>
+                <textarea id="st-notes" class="input" placeholder="Record bank officer name, token number, or doorstep appointment date…"></textarea>
+              </div>
+
+              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">&#128190; Save Status &amp; Schedule Reminder</button>
+                <button type="button" class="btn btn-outline" onclick="quickMarkSubmitted()">&#10004; Quick Mark Submitted Today</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:0.85rem;">Certificate History Log</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Year</th><th>Due Date</th><th>Status</th><th>Submitted On</th><th>Reference ID</th></tr>
+                </thead>
+                <tbody id="cert-history-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: REMINDERS & NOTIFICATIONS -->
+        <section id="view-notifications" class="view-section hidden">
+          <div class="card" style="margin-bottom:1.25rem;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">1-Week Advance Notification Engine</div>
+                <div class="card-sub">Pensionwise automatically reminds you before your due date so your pension is never delayed.</div>
+              </div>
+              <span class="pill pill-submitted" id="notif-perm-pill">Ready</span>
+            </div>
+
+            <div class="grid-3" style="margin-bottom:1rem;">
+              <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:1rem;">
+                <div class="stat-label">Scheduled Reminder Date</div>
+                <div class="stat-value" id="rem-trigger-date" style="font-size:1.35rem;margin-top:0.35rem;">--</div>
+                <div class="card-sub" id="rem-trigger-sub">7 days before due date</div>
+              </div>
+              <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:1rem;">
+                <div class="stat-label">Lead Time Setting</div>
+                <select id="rem-lead-select" class="input" style="margin-top:0.35rem;" onchange="updateLeadDays(this.value)">
+                  <option value="7">7 Days Before (1 Week — Default)</option>
+                  <option value="10">10 Days Before</option>
+                  <option value="14">14 Days Before (2 Weeks)</option>
+                  <option value="30">30 Days Before (1 Month)</option>
+                </select>
+              </div>
+              <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:1rem;">
+                <div class="stat-label">Alert Delivery Channels</div>
+                <div style="font-size:0.88rem;font-weight:700;margin-top:0.4rem;">
+                  &#10004; In-App Banner &amp; Sound<br/>
+                  &#10004; Browser / Android Push<br/>
+                  &#10004; Voice Read-Aloud (TTS)
+                </div>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button type="button" class="btn btn-primary" onclick="enableSystemNotifications()">&#128276; Enable Device Notifications</button>
+              <button type="button" class="btn btn-warning" onclick="triggerTestReminder()">&#9889; Trigger 1-Week Test Alert</button>
+              <button type="button" class="btn btn-outline" onclick="readReminderAloud()">&#128266; Read Alert Aloud</button>
+              <button type="button" class="btn btn-outline" onclick="markAllNotificationsRead()">Mark All Read</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Notification Inbox</div>
+              <span class="card-sub" id="notif-inbox-count">0 notifications</span>
+            </div>
+            <div id="notif-list-container" class="notif-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: PENSION OFFICES -->
+        <section id="view-offices" class="view-section hidden">
+          <div class="card" style="margin-bottom:1.25rem;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Pension Office &amp; Jeevan Pramaan Directory</div>
+                <div class="card-sub">Find contact details, opening hours, doorstep services, and directions.</div>
+              </div>
+            </div>
+            <div class="form-row" style="align-items:center;">
+              <input id="office-search" class="input" type="search" placeholder="Search by office name, service, or zone…" oninput="renderOffices()" />
+              <div class="filter-row" style="margin-bottom:0;">
+                <button type="button" class="chip-btn active" onclick="setOfficeCategory('All', this)">All</button>
+                <button type="button" class="chip-btn" onclick="setOfficeCategory('Treasury Office', this)">Treasury</button>
+                <button type="button" class="chip-btn" onclick="setOfficeCategory('Digital Center', this)">Jeevan Pramaan</button>
+                <button type="button" class="chip-btn" onclick="setOfficeCategory('Bank Branch', this)">Bank</button>
+                <button type="button" class="chip-btn" onclick="setOfficeCategory('Post Office', this)">Post Office</button>
+                <button type="button" class="chip-btn" onclick="setOfficeCategory('Helpline', this)">Helpline</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="offices-grid" class="grid-2"></div>
+        </section>
+
+        <!-- VIEW 6: SECURITY & PROFILE -->
+        <section id="view-security" class="view-section hidden">
+          <div class="grid-2" style="margin-bottom:1.25rem;">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:0.85rem;">Pensioner Profile</div>
+              <form id="profile-form">
+                <div class="form-group">
+                  <label>Entry Name (Locked ID)</label>
+                  <input id="prof-entry-name" class="input" type="text" readonly style="background:var(--surface-alt);" />
+                </div>
+                <div class="form-group">
+                  <label for="prof-full-name">Full Name</label>
+                  <input id="prof-full-name" class="input" type="text" required />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="prof-ppo">PPO Number</label>
+                    <input id="prof-ppo" class="input" type="text" />
+                  </div>
+                  <div class="form-group">
+                    <label for="prof-phone">Phone Number</label>
+                    <input id="prof-phone" class="input" type="tel" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="prof-pension-type">Pension Type</label>
+                  <input id="prof-pension-type" class="input" type="text" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save Profile Details</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom:0.25rem;">&#128274; Change Security Password</div>
+              <p class="card-sub" style="margin-bottom:0.9rem;">Protected with salted PBKDF2-HMAC-SHA256 hashing.</p>
+              <form id="change-pw-form">
+                <div class="form-group">
+                  <label for="pw-current">Current Password</label>
+                  <div class="pw-wrap">
+                    <input id="pw-current" class="input" type="password" required />
+                    <button type="button" class="pw-toggle" onclick="togglePw('pw-current', this)">Show</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="pw-new">New Password</label>
+                  <div class="pw-wrap">
+                    <input id="pw-new" class="input" type="password" oninput="updateStrengthMeter('pw-new','pw-new-fill','pw-new-text')" required />
+                    <button type="button" class="pw-toggle" onclick="togglePw('pw-new', this)">Show</button>
+                  </div>
+                  <div class="strength-bar"><div class="strength-fill" id="pw-new-fill"></div></div>
+                  <span class="form-hint" id="pw-new-text">At least 6 characters recommended</span>
+                </div>
+                <div class="form-group">
+                  <label for="pw-confirm">Confirm New Password</label>
+                  <input id="pw-confirm" class="input" type="password" required />
+                </div>
+                <button type="submit" class="btn btn-navy">Update Security Password</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:0.65rem;">Accessibility &amp; Data Backup</div>
+              <p class="card-sub" style="margin-bottom:0.9rem;">Customize reading comfort or download a personal backup copy of your records.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-bottom:1rem;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="setFontScale('normal')">Normal Text (A)</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="setFontScale('large')">Large Text (A+)</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="setFontScale('xlarge')">Extra Large (A++)</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="toggleContrast()">Toggle High Contrast</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="exportRecords()">&#128229; Export My Records (JSON)</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="logout()">&#128682; Sign Out Safely</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom:0.65rem;">Python Server Connection</div>
+              <p class="card-sub" style="margin-bottom:0.75rem;">
+                When your Python backend (<code>backend/server.py</code>) is running, connect directly to sync with SQLite.
+                Leave default for automatic local detection.
+              </p>
+              <div class="form-group">
+                <label for="api-url-input">Python API Base URL</label>
+                <input id="api-url-input" class="input" type="url" placeholder="http://127.0.0.1:8000" />
+              </div>
+              <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="saveApiUrl()">Save &amp; Test Connection</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetApiUrl()">Use Auto-Detect</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+      <button type="button" class="active" data-view="overview" onclick="navigate('overview')"><span class="m-icon">&#127968;</span>Home</button>
+      <button type="button" data-view="documents" onclick="navigate('documents')"><span class="m-icon">&#128203;</span>Docs</button>
+      <button type="button" data-view="status" onclick="navigate('status')"><span class="m-icon">&#128197;</span>Status</button>
+      <button type="button" data-view="notifications" onclick="navigate('notifications')"><span class="m-icon">&#128276;</span>Alerts<span id="mobile-notif-dot" class="mobile-dot hidden"></span></button>
+      <button type="button" data-view="offices" onclick="navigate('offices')"><span class="m-icon">&#127970;</span>Offices</button>
+      <button type="button" data-view="security" onclick="navigate('security')"><span class="m-icon">&#128274;</span>Account</button>
+    </nav>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
